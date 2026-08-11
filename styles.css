@@ -1,0 +1,804 @@
+/* ====================================
+   RESET & VARIABLES GLOBALES
+   ==================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #1a3a52;
+    --primary-dark: #0f2438;
+    --accent-color: #2563eb;
+    --accent-light: #3b82f6;
+    --text-dark: #1f2937;
+    --text-light: #6b7280;
+    --border-color: #e5e7eb;
+    --bg-light: #f9fafb;
+    --bg-white: #ffffff;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --transition: all 0.3s ease;
+}
+
+html, body {
+    height: 100%;
+    font-family: var(--font-family);
+    color: var(--text-dark);
+    background-color: var(--bg-light);
+}
+
+/* ====================================
+   LAYOUT PRINCIPAL
+   ==================================== */
+
+.container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 100%;
+    gap: 0;
+}
+
+.form-panel {
+    background-color: var(--bg-white);
+    padding: 40px;
+    overflow-y: auto;
+    border-right: 1px solid var(--border-color);
+}
+
+.preview-panel {
+    background-color: var(--bg-light);
+    padding: 40px;
+    overflow-y: auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+/* ====================================
+   HEADER DEL FORMULARIO
+   ==================================== */
+
+.form-header {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.form-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.form-header p {
+    font-size: 14px;
+    color: var(--text-light);
+}
+
+/* ====================================
+   SECCIONES DEL FORMULARIO
+   ==================================== */
+
+.form-section {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.form-section h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-subsection {
+    background-color: var(--bg-light);
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    position: relative;
+    border-left: 3px solid var(--accent-color);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-family: var(--font-family);
+    font-size: 14px;
+    color: var(--text-dark);
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    background-color: rgba(37, 99, 235, 0.02);
+}
+
+.form-group textarea {
+    resize: vertical;
+    font-family: 'Courier New', monospace;
+}
+
+.form-group input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+.char-count {
+    display: block;
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 5px;
+}
+
+/* ====================================
+   BOTONES
+   ==================================== */
+
+.btn-remove {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: var(--danger-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.btn-remove:hover {
+    background-color: #dc2626;
+    transform: scale(1.1);
+}
+
+.btn-add {
+    background-color: var(--accent-light);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 100%;
+    margin-top: 10px;
+}
+
+.btn-add:hover {
+    background-color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: white;
+    flex: 1;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+}
+
+.btn-secondary {
+    background-color: var(--primary-color);
+    color: white;
+    flex: 1;
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(26, 58, 82, 0.4);
+}
+
+.btn-tertiary {
+    background-color: var(--border-color);
+    color: var(--text-dark);
+    flex: 1;
+}
+
+.btn-tertiary:hover {
+    background-color: #d1d5db;
+    transform: translateY(-2px);
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+/* ====================================
+   VISTA PREVIA DEL CV
+   ==================================== */
+
+.cv-preview {
+    background-color: var(--bg-white);
+    width: 100%;
+    max-width: 850px;
+    padding: 50px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+/* Estilos de CV - Tema Clásico */
+.cv-preview.style-classic {
+    --cv-primary: #1a3a52;
+    --cv-accent: #2563eb;
+    --cv-text: #1f2937;
+    --cv-light-text: #374151;
+    --cv-border: #2563eb;
+}
+
+/* Estilos de CV - Tema Moderno */
+.cv-preview.style-modern {
+    --cv-primary: #374151;
+    --cv-accent: #6b7280;
+    --cv-text: #111827;
+    --cv-light-text: #1f2937;
+    --cv-border: #9ca3af;
+}
+
+/* Estilos de CV - Tema Elegante */
+.cv-preview.style-elegant {
+    --cv-primary: #000000;
+    --cv-accent: #1f2937;
+    --cv-text: #111827;
+    --cv-light-text: #374151;
+    --cv-border: #000000;
+}
+
+/* Estilos de CV - Tema Corporativo */
+.cv-preview.style-corporate {
+    --cv-primary: #047857;
+    --cv-accent: #059669;
+    --cv-text: #111827;
+    --cv-light-text: #1f2937;
+    --cv-border: #047857;
+}
+
+/* ====================================
+   NUEVOS ESTILOS DE CV
+   ==================================== */
+
+/* Estilo SIDEBAR (2 Columnas) */
+.cv-preview.style-sidebar {
+    --cv-primary: #1f2937;
+    --cv-accent: #3b82f6;
+    --cv-text: #111827;
+    --cv-light-text: #4b5563;
+    --cv-border: #3b82f6;
+    padding: 0;
+}
+
+.cv-preview.style-sidebar .cv-header {
+    border-bottom: 3px solid var(--cv-accent);
+    padding: 30px;
+    background-color: #f3f4f6;
+}
+
+.cv-preview.style-sidebar .cv-content {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 25px;
+    padding: 30px;
+}
+
+.cv-preview.style-sidebar .cv-section {
+    padding: 0;
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.cv-preview.style-sidebar .cv-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cv-preview.style-sidebar .cv-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cv-preview.style-sidebar .cv-sidebar .cv-section {
+    background-color: #f9fafb;
+    padding: 20px;
+    border-radius: 6px;
+    border-left: 4px solid var(--cv-accent);
+    margin-bottom: 0;
+    padding-bottom: 20px;
+    border-bottom: none;
+}
+
+.cv-preview.style-sidebar .cv-main .cv-section {
+    margin-bottom: 0;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--cv-border);
+}
+
+/* Estilo COMPACTO (Denso) */
+.cv-preview.style-compact {
+    --cv-primary: #1a3a52;
+    --cv-accent: #2563eb;
+    --cv-text: #111827;
+    --cv-light-text: #374151;
+    --cv-border: #2563eb;
+    padding: 40px;
+    font-size: 10px;
+}
+
+.cv-preview.style-compact .cv-name {
+    font-size: 22px;
+}
+
+.cv-preview.style-compact .cv-section-title {
+    font-size: 12px;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+}
+
+.cv-preview.style-compact .cv-item {
+    margin-bottom: 10px;
+}
+
+.cv-preview.style-compact .cv-item-title {
+    font-size: 10px;
+}
+
+.cv-preview.style-compact .cv-item-subtitle {
+    font-size: 9px;
+}
+
+/* Estilo EJECUTIVO */
+.cv-preview.style-executive {
+    --cv-primary: #1f2937;
+    --cv-accent: #dc2626;
+    --cv-text: #111827;
+    --cv-light-text: #374151;
+    --cv-border: #dc2626;
+}
+
+.cv-preview.style-executive .cv-header {
+    background-color: #1f2937;
+    color: white;
+    padding: 40px;
+    text-align: center;
+    border-radius: 8px 8px 0 0;
+}
+
+.cv-preview.style-executive .cv-name {
+    color: white;
+    font-size: 32px;
+}
+
+.cv-preview.style-executive .cv-contact {
+    color: #e5e7eb;
+}
+
+.cv-preview.style-executive .cv-profile {
+    background-color: #f3f4f6;
+    padding: 20px;
+    border-left: 4px solid var(--cv-accent);
+    margin: 20px 0;
+    font-weight: 500;
+}
+
+/* Estilo CREATIVO (Colorido) */
+.cv-preview.style-creative {
+    --cv-primary: #7c3aed;
+    --cv-accent: #06b6d4;
+    --cv-text: #111827;
+    --cv-light-text: #475569;
+    --cv-border: #7c3aed;
+    background: linear-gradient(135deg, #f8f9fa 0%, #f3f4f6 100%);
+}
+
+.cv-preview.style-creative .cv-header {
+    background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.cv-preview.style-creative .cv-name {
+    color: white;
+    font-size: 32px;
+}
+
+.cv-preview.style-creative .cv-contact {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.cv-preview.style-creative .cv-section-title {
+    background: linear-gradient(90deg, #7c3aed, #06b6d4);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.cv-preview.style-creative .cv-skill-tag {
+    background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+}
+
+.cv-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--cv-border);
+}
+
+.cv-name {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--cv-primary);
+    margin-bottom: 10px;
+}
+
+.cv-contact {
+    font-size: 12px;
+    color: var(--cv-light-text);
+    line-height: 1.6;
+}
+
+.cv-contact-item {
+    display: inline;
+    margin-right: 15px;
+}
+
+.cv-section {
+    margin-bottom: 20px;
+}
+
+.cv-section-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--cv-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--cv-border);
+}
+
+.cv-profile {
+    font-size: 12px;
+    color: var(--cv-text);
+    line-height: 1.6;
+    text-align: justify;
+}
+
+.cv-item {
+    margin-bottom: 15px;
+}
+
+.cv-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+}
+
+.cv-item-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cv-text);
+}
+
+.cv-item-subtitle {
+    font-size: 11px;
+    color: var(--cv-text);
+    font-style: italic;
+    opacity: 0.8;
+}
+
+.cv-item-date {
+    font-size: 11px;
+    color: var(--cv-text);
+    opacity: 0.7;
+}
+
+.cv-item-description {
+    font-size: 11px;
+    color: var(--cv-text);
+    line-height: 1.6;
+    margin-top: 5px;
+    margin-left: 0;
+}
+
+.cv-skills {
+    font-size: 11px;
+    color: var(--cv-text);
+    line-height: 1.5;
+}
+
+.cv-skill-tag {
+    display: inline-block;
+    background-color: var(--cv-primary);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 3px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.cv-languages {
+    font-size: 11px;
+    color: var(--cv-text);
+}
+
+.cv-language-item {
+    display: inline-block;
+    margin-right: 15px;
+    margin-bottom: 5px;
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--text-light);
+    padding: 40px 20px;
+    font-size: 14px;
+}
+
+/* ====================================
+   FILE UPLOAD STYLES
+   ==================================== */
+
+.file-upload-wrapper {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.btn-upload {
+    background-color: var(--accent-light);
+    color: white;
+    border: 2px dashed var(--accent-light);
+    padding: 12px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.btn-upload:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.upload-status {
+    font-size: 12px;
+    color: var(--text-light);
+    display: inline-block;
+}
+
+.upload-status.success {
+    color: var(--success-color);
+    font-weight: 600;
+}
+
+.upload-status.error {
+    color: var(--danger-color);
+    font-weight: 600;
+}
+
+.upload-status.loading {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+/* ====================================
+   RESPONSIVE DESIGN
+   ==================================== */
+
+@media (max-width: 1200px) {
+    .main-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .form-panel {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        max-height: 50vh;
+    }
+
+    .preview-panel {
+        max-height: 50vh;
+    }
+
+    /* Sidebar responsive */
+    .cv-preview.style-sidebar .cv-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .form-panel {
+        padding: 20px;
+    }
+
+    .preview-panel {
+        padding: 20px;
+    }
+
+    .cv-preview {
+        padding: 30px;
+        max-width: 100%;
+    }
+
+    .form-header h1 {
+        font-size: 22px;
+    }
+
+    .cv-name {
+        font-size: 20px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
+/* ====================================
+   PRINT STYLES PARA PDF
+   ==================================== */
+
+@media print {
+    body {
+        background-color: white;
+    }
+
+    .container,
+    .main-wrapper {
+        height: auto;
+    }
+
+    .form-panel {
+        display: none;
+    }
+
+    .preview-panel {
+        background-color: white;
+        padding: 0;
+        border: none;
+    }
+
+    .cv-preview {
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+    }
+
+    @page {
+        size: A4;
+        margin: 0;
+    }
+}
+
+/* ====================================
+   ANIMACIONES
+   ==================================== */
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-subsection,
+.cv-item {
+    animation: slideIn 0.3s ease-out;
+}
+
+/* ====================================
+   SCROLLBAR PERSONALIZADA
+   ==================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-light);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-light);
+}
