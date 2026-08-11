@@ -1,14 +1,21 @@
 /* ====================================
    AUTH.JS - Sistema de Autenticación
-   Gestiona login por verificación de email
+   Gestiona login por verificación de email REAL
    ==================================== */
+
+// Inicializar EmailJS (servicio gratuito de correo)
+// Reemplaza con tus credenciales de https://emailjs.com
+const EMAILJS_SERVICE_ID = 'service_cv_pro';  // Reemplazar
+const EMAILJS_TEMPLATE_ID = 'template_verification';  // Reemplazar
+const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY_HERE';  // Reemplazar
 
 // Variables de estado
 let authState = {
     email: '',
     verificationCode: '',
     sentCode: '',
-    isAuthenticated: false
+    isAuthenticated: false,
+    attemptsLeft: 3
 };
 
 // ====================================
@@ -16,6 +23,11 @@ let authState = {
 // ====================================
 
 document.addEventListener('DOMContentLoaded', function() {
+    // Inicializar EmailJS (si está configurado)
+    if (EMAILJS_PUBLIC_KEY !== 'YOUR_PUBLIC_KEY_HERE') {
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+    }
+    
     checkAuthStatus();
     setupAuthEvents();
 });
@@ -48,6 +60,16 @@ function setupAuthEvents() {
             e.preventDefault();
         });
     }
+    
+    // Enter en email para enviar código
+    const emailInput = document.getElementById('authEmail');
+    if (emailInput) {
+        emailInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendVerificationCode();
+            }
+        });
+    }
 }
 
 // ====================================
@@ -58,6 +80,7 @@ function sendVerificationCode() {
     const emailInput = document.getElementById('authEmail');
     const email = emailInput.value.trim();
     const message = document.getElementById('authMessage');
+    const button = event.target;
 
     // Validación básica de email
     if (!email || !isValidEmail(email)) {
@@ -68,20 +91,79 @@ function sendVerificationCode() {
     // Guardar email temporal
     authState.email = email;
 
-    // Generar código de verificación (en producción, esto iría al servidor)
+    // Generar código de verificación
     const code = generateVerificationCode();
     authState.sentCode = code;
 
-    // Mostrar mensaje de éxito
-    showMessage(message, `✓ Código enviado a ${email}`, 'success');
+    // Desabilitar botón mientras se envía
+    button.disabled = true;
+    button.textContent = '⏳ Enviando...';
 
-    // Simular envío (en producción se enviaría por email real)
-    console.log(`Código de verificación: ${code}`);
+    // Intentar enviar correo real
+    sendEmailWithVerificationCode(email, code)
+        .then(() => {
+            showMessage(message, `✓ Código enviado a ${email}. Revisa tu bandeja de entrada.`, 'success');
+            
+            // Mostrar pantalla de verificación después de 1.5 segundos
+            setTimeout(() => {
+                showVerificationStep(email);
+                button.disabled = false;
+                button.textContent = 'Enviar Código de Verificación';
+            }, 1500);
+        })
+        .catch((error) => {
+            console.error('Error enviando correo:', error);
+            
+            // Fallback: usar código de demostración
+            showMessage(
+                message,
+                `⚠️ No se pudo enviar el correo. Usa el código de prueba: <strong>${code}</strong>. Cópialo en la siguiente pantalla.`,
+                'warning'
+            );
+            
+            setTimeout(() => {
+                showVerificationStep(email);
+                button.disabled = false;
+                button.textContent = 'Enviar Código de Verificación';
+            }, 2500);
+            
+            // Log para debugging
+            console.log('Código de prueba:', code);
+        });
+}
 
-    // Mostrar pantalla de verificación después de 1 segundo
-    setTimeout(() => {
-        showVerificationStep(email);
-    }, 1500);
+// ====================================
+// ENVIAR CORREO CON VERIFICACIÓN (EMAILJS)
+// ====================================
+
+function sendEmailWithVerificationCode(email, code) {
+    return new Promise((resolve, reject) => {
+        // Si EmailJS no está configurado, rechazar
+        if (EMAILJS_PUBLIC_KEY === 'YOUR_PUBLIC_KEY_HERE') {
+            reject(new Error('EmailJS no está configurado'));
+            return;
+        }
+
+        // Parámetros del correo
+        const templateParams = {
+            to_email: email,
+            verification_code: code,
+            user_email: email,
+            subject: 'CV Pro - Código de Verificación',
+            message: `Tu código de verificación es: ${code}. Este código es válido por 10 minutos.`
+        };
+
+        // Enviar usando EmailJS
+        emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+            .then((response) => {
+                console.log('Correo enviado exitosamente:', response);
+                resolve(response);
+            })
+            .catch((error) => {
+                console.error('Error al enviar correo:', error);
+                reject(error);
+            });
+    });
 }
 
 // ====================================
@@ -92,6 +174,9 @@ function showVerificationStep(email) {
     document.getElementById('step1Email').classList.remove('active');
     document.getElementById('step2Code').classList.add('active');
     document.getElementById('displayEmail').textContent = email;
+    
+    // Resetear intentos
+    authState.attemptsLeft = 3;
     
     // Enfoca el primer input de código
     setTimeout(() => {
