@@ -5,9 +5,10 @@
 
 // Inicializar EmailJS (servicio gratuito de correo)
 // Reemplaza con tus credenciales de https://emailjs.com
-const EMAILJS_SERVICE_ID = 'service_cv_pro';  // Reemplazar
-const EMAILJS_TEMPLATE_ID = 'template_verification';  // Reemplazar
-const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY_HERE';  // Reemplazar
+const EMAILJS_SERVICE_ID = 'service_cv';
+const EMAILJS_TEMPLATE_ID = 'template_07ju3rf';
+const EMAILJS_PUBLIC_KEY = '2Z9drpw2Ib9OEzT0f';
+
 
 // Variables de estado
 let authState = {
