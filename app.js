@@ -177,12 +177,12 @@ function generateSidebarCV(data) {
     // HEADER
     html += `
         <div class="cv-header">
-            <div class="cv-name">${escapeHtml(data.personalInfo.fullName)}</div>
+            <div class="cv-name">${data.personalInfo.fullName}</div>
             <div class="cv-contact">
-                ${data.personalInfo.phone ? `<div class="cv-contact-item">☎ ${escapeHtml(data.personalInfo.phone)}</div>` : ''}
-                ${data.personalInfo.email ? `<div class="cv-contact-item">✉ ${escapeHtml(data.personalInfo.email)}</div>` : ''}
-                ${data.personalInfo.city ? `<div class="cv-contact-item">⌂ ${escapeHtml(data.personalInfo.city)}</div>` : ''}
-                ${data.personalInfo.linkedin ? `<div class="cv-contact-item">✦ <a href="${escapeHtml(data.personalInfo.linkedin)}" target="_blank" style="color: inherit; text-decoration: none;">LinkedIn</a></div>` : ''}
+                ${data.personalInfo.phone ? `<div class="cv-contact-item">☎ ${data.personalInfo.phone}</div>` : ''}
+                ${data.personalInfo.email ? `<div class="cv-contact-item">✉ ${data.personalInfo.email}</div>` : ''}
+                ${data.personalInfo.city ? `<div class="cv-contact-item">⌂ ${data.personalInfo.city}</div>` : ''}
+                ${data.personalInfo.linkedin ? `<div class="cv-contact-item">✦ <a href="${data.personalInfo.linkedin}" target="_blank" style="color: inherit; text-decoration: none;">LinkedIn</a></div>` : ''}
             </div>
         </div>
     `;
@@ -197,7 +197,7 @@ function generateSidebarCV(data) {
         html += `
             <div class="cv-section">
                 <div class="cv-section-title">Perfil Profesional</div>
-                <div class="cv-profile">${escapeHtml(data.profile)}</div>
+                <div class="cv-profile">${data.profile}</div>
             </div>
         `;
     }
@@ -208,7 +208,7 @@ function generateSidebarCV(data) {
             <div class="cv-section">
                 <div class="cv-section-title">Habilidades</div>
                 <div class="cv-skills">
-                    ${data.skills.map(skill => `<span class="cv-skill-tag">${escapeHtml(skill)}</span>`).join('')}
+                    ${data.skills.map(skill => `<span class="cv-skill-tag">${skill}</span>`).join('')}
                 </div>
             </div>
         `;
@@ -222,7 +222,7 @@ function generateSidebarCV(data) {
                 <div class="cv-languages">
                     ${data.languages
                         .filter(lang => lang.name && lang.level)
-                        .map(lang => `<div class="cv-language-item"><strong>${escapeHtml(lang.name)}</strong> - ${escapeHtml(lang.level)}</div>`)
+                        .map(lang => `<div class="cv-language-item"><strong>${lang.name}</strong> - ${lang.level}</div>`)
                         .join('')}
                 </div>
             </div>
@@ -245,15 +245,15 @@ function generateSidebarCV(data) {
                     .split('\n')
                     .map(line => line.trim())
                     .filter(line => line.length > 0)
-                    .map(line => `<div class="cv-item-description">• ${escapeHtml(line)}</div>`)
+                    .map(line => `<div class="cv-item-description">• ${line}</div>`)
                     .join('');
                 
                 html += `
                     <div class="cv-item">
                         <div class="cv-item-header">
                             <div>
-                                <div class="cv-item-title">${escapeHtml(exp.jobTitle)}</div>
-                                <div class="cv-item-subtitle">${escapeHtml(exp.company)}</div>
+                                <div class="cv-item-title">${exp.jobTitle}</div>
+                                <div class="cv-item-subtitle">${exp.company}</div>
                             </div>
                             <div class="cv-item-date">${dateRange}</div>
                         </div>
@@ -277,10 +277,10 @@ function generateSidebarCV(data) {
                     <div class="cv-item">
                         <div class="cv-item-header">
                             <div>
-                                <div class="cv-item-title">${escapeHtml(edu.degree)}</div>
-                                <div class="cv-item-subtitle">${escapeHtml(edu.university)}</div>
+                                <div class="cv-item-title">${edu.degree}</div>
+                                <div class="cv-item-subtitle">${edu.university}</div>
                             </div>
-                            <div class="cv-item-date">${escapeHtml(graduationYear)}</div>
+                            <div class="cv-item-date">${graduationYear}</div>
                         </div>
                     </div>
                 `;
@@ -327,12 +327,12 @@ function updateCVPreview() {
     // HEADER con glifos Unicode monocromáticos
     cvHTML += `
         <div class="cv-header">
-            <div class="cv-name">${escapeHtml(data.personalInfo.fullName)}</div>
+            <div class="cv-name">${data.personalInfo.fullName}</div>
             <div class="cv-contact">
-                ${data.personalInfo.phone ? `<div class="cv-contact-item">☎ ${escapeHtml(data.personalInfo.phone)}</div>` : ''}
-                ${data.personalInfo.email ? `<div class="cv-contact-item">✉ ${escapeHtml(data.personalInfo.email)}</div>` : ''}
-                ${data.personalInfo.city ? `<div class="cv-contact-item">⌂ ${escapeHtml(data.personalInfo.city)}</div>` : ''}
-                ${data.personalInfo.linkedin ? `<div class="cv-contact-item">✦ <a href="${escapeHtml(data.personalInfo.linkedin)}" target="_blank" style="color: inherit; text-decoration: none;">LinkedIn</a></div>` : ''}
+                ${data.personalInfo.phone ? `<div class="cv-contact-item">☎ ${data.personalInfo.phone}</div>` : ''}
+                ${data.personalInfo.email ? `<div class="cv-contact-item">✉ ${data.personalInfo.email}</div>` : ''}
+                ${data.personalInfo.city ? `<div class="cv-contact-item">⌂ ${data.personalInfo.city}</div>` : ''}
+                ${data.personalInfo.linkedin ? `<div class="cv-contact-item">✦ <a href="${data.personalInfo.linkedin}" target="_blank" style="color: inherit; text-decoration: none;">LinkedIn</a></div>` : ''}
             </div>
         </div>
     `;
@@ -342,7 +342,7 @@ function updateCVPreview() {
         cvHTML += `
             <div class="cv-section">
                 <div class="cv-section-title">Perfil Profesional</div>
-                <div class="cv-profile">${escapeHtml(data.profile)}</div>
+                <div class="cv-profile">${data.profile}</div>
             </div>
         `;
     }
@@ -360,15 +360,15 @@ function updateCVPreview() {
                     .split('\n')
                     .map(line => line.trim())
                     .filter(line => line.length > 0)
-                    .map(line => `<div class="cv-item-description">• ${escapeHtml(line)}</div>`)
+                    .map(line => `<div class="cv-item-description">• ${line}</div>`)
                     .join('');
                 
                 cvHTML += `
                     <div class="cv-item">
                         <div class="cv-item-header">
                             <div>
-                                <div class="cv-item-title">${escapeHtml(exp.jobTitle)}</div>
-                                <div class="cv-item-subtitle">${escapeHtml(exp.company)}</div>
+                                <div class="cv-item-title">${exp.jobTitle}</div>
+                                <div class="cv-item-subtitle">${exp.company}</div>
                             </div>
                             <div class="cv-item-date">${dateRange}</div>
                         </div>
@@ -392,10 +392,10 @@ function updateCVPreview() {
                     <div class="cv-item">
                         <div class="cv-item-header">
                             <div>
-                                <div class="cv-item-title">${escapeHtml(edu.degree)}</div>
-                                <div class="cv-item-subtitle">${escapeHtml(edu.university)}</div>
+                                <div class="cv-item-title">${edu.degree}</div>
+                                <div class="cv-item-subtitle">${edu.university}</div>
                             </div>
-                            <div class="cv-item-date">${escapeHtml(graduationYear)}</div>
+                            <div class="cv-item-date">${graduationYear}</div>
                         </div>
                     </div>
                 `;
@@ -411,7 +411,7 @@ function updateCVPreview() {
             <div class="cv-section">
                 <div class="cv-section-title">Habilidades Técnicas</div>
                 <div class="cv-skills">
-                    ${data.skills.map(skill => `<span class="cv-skill-tag">${escapeHtml(skill)}</span>`).join('')}
+                    ${data.skills.map(skill => `<span class="cv-skill-tag">${skill}</span>`).join('')}
                 </div>
             </div>
         `;
@@ -425,7 +425,7 @@ function updateCVPreview() {
                 <div class="cv-languages">
                     ${data.languages
                         .filter(lang => lang.name && lang.level)
-                        .map(lang => `<div class="cv-language-item"><strong>${escapeHtml(lang.name)}</strong> - ${escapeHtml(lang.level)}</div>`)
+                        .map(lang => `<div class="cv-language-item"><strong>${lang.name}</strong> - ${lang.level}</div>`)
                         .join('')}
                 </div>
             </div>
@@ -442,16 +442,22 @@ function updateCVPreview() {
 function formatDateRange(startDate, endDate, isCurrent) {
     if (!startDate) return '';
     
-    const start = new Date(startDate + '-01');
-    const startStr = start.toLocaleDateString('es-ES', { year: 'numeric', month: 'long' });
+    // Parsear el formato YYYY-MM correctamente sin problemas de zona horaria
+    const [startYear, startMonth] = startDate.split('-');
+    const monthNames = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 
+                        'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+    
+    const startMonthName = monthNames[parseInt(startMonth) - 1];
+    const startStr = `${startMonthName} de ${startYear}`;
     
     if (isCurrent) {
         return `${startStr} - Presente`;
     }
     
     if (endDate) {
-        const end = new Date(endDate + '-01');
-        const endStr = end.toLocaleDateString('es-ES', { year: 'numeric', month: 'long' });
+        const [endYear, endMonth] = endDate.split('-');
+        const endMonthName = monthNames[parseInt(endMonth) - 1];
+        const endStr = `${endMonthName} de ${endYear}`;
         return `${startStr} - ${endStr}`;
     }
     
@@ -500,12 +506,12 @@ function generatePDFContent() {
         // HEADER con glifos Unicode monocromáticos
         let pdfHTML = `
             <div class="cv-header">
-                <div class="cv-name">${escapeHtml(data.personalInfo.fullName)}</div>
+                <div class="cv-name">${data.personalInfo.fullName}</div>
                 <div class="cv-contact">
-                    ${data.personalInfo.phone ? `<div class="cv-contact-item">☎ ${escapeHtml(data.personalInfo.phone)}</div>` : ''}
-                    ${data.personalInfo.email ? `<div class="cv-contact-item">✉ ${escapeHtml(data.personalInfo.email)}</div>` : ''}
-                    ${data.personalInfo.city ? `<div class="cv-contact-item">⌂ ${escapeHtml(data.personalInfo.city)}</div>` : ''}
-                    ${data.personalInfo.linkedin ? `<div class="cv-contact-item">✦ <a href="${escapeHtml(data.personalInfo.linkedin)}" target="_blank" style="color: inherit; text-decoration: none;">LinkedIn</a></div>` : ''}
+                    ${data.personalInfo.phone ? `<div class="cv-contact-item">☎ ${data.personalInfo.phone}</div>` : ''}
+                    ${data.personalInfo.email ? `<div class="cv-contact-item">✉ ${data.personalInfo.email}</div>` : ''}
+                    ${data.personalInfo.city ? `<div class="cv-contact-item">⌂ ${data.personalInfo.city}</div>` : ''}
+                    ${data.personalInfo.linkedin ? `<div class="cv-contact-item">✦ <a href="${data.personalInfo.linkedin}" target="_blank" style="color: inherit; text-decoration: none;">LinkedIn</a></div>` : ''}
                 </div>
             </div>
         `;
@@ -515,7 +521,7 @@ function generatePDFContent() {
             pdfHTML += `
                 <div class="cv-section">
                     <div class="cv-section-title">Perfil Profesional</div>
-                    <div class="cv-profile">${escapeHtml(data.profile)}</div>
+                    <div class="cv-profile">${data.profile}</div>
                 </div>
             `;
         }
@@ -533,15 +539,15 @@ function generatePDFContent() {
                         .split('\n')
                         .map(line => line.trim())
                         .filter(line => line.length > 0)
-                        .map(line => `<div class="cv-item-description">• ${escapeHtml(line)}</div>`)
+                        .map(line => `<div class="cv-item-description">• ${line}</div>`)
                         .join('');
                     
                     pdfHTML += `
                         <div class="cv-item">
                             <div class="cv-item-header">
                                 <div>
-                                    <div class="cv-item-title">${escapeHtml(exp.jobTitle)}</div>
-                                    <div class="cv-item-subtitle">${escapeHtml(exp.company)}</div>
+                                    <div class="cv-item-title">${exp.jobTitle}</div>
+                                    <div class="cv-item-subtitle">${exp.company}</div>
                                 </div>
                                 <div class="cv-item-date">${dateRange}</div>
                             </div>
@@ -565,10 +571,10 @@ function generatePDFContent() {
                         <div class="cv-item">
                             <div class="cv-item-header">
                                 <div>
-                                    <div class="cv-item-title">${escapeHtml(edu.degree)}</div>
-                                    <div class="cv-item-subtitle">${escapeHtml(edu.university)}</div>
+                                    <div class="cv-item-title">${edu.degree}</div>
+                                    <div class="cv-item-subtitle">${edu.university}</div>
                                 </div>
-                                <div class="cv-item-date">${escapeHtml(graduationYear)}</div>
+                                <div class="cv-item-date">${graduationYear}</div>
                             </div>
                         </div>
                     `;
@@ -584,7 +590,7 @@ function generatePDFContent() {
                 <div class="cv-section">
                     <div class="cv-section-title">Habilidades Técnicas</div>
                     <div class="cv-skills">
-                        ${data.skills.map(skill => `<span class="cv-skill-tag">${escapeHtml(skill)}</span>`).join('')}
+                        ${data.skills.map(skill => `<span class="cv-skill-tag">${skill}</span>`).join('')}
                     </div>
                 </div>
             `;
@@ -598,7 +604,7 @@ function generatePDFContent() {
                     <div class="cv-languages">
                         ${data.languages
                             .filter(lang => lang.name && lang.level)
-                            .map(lang => `<div class="cv-language-item"><strong>${escapeHtml(lang.name)}</strong> - ${escapeHtml(lang.level)}</div>`)
+                            .map(lang => `<div class="cv-language-item"><strong>${lang.name}</strong> - ${lang.level}</div>`)
                             .join('')}
                     </div>
                 </div>
