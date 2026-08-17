@@ -976,6 +976,30 @@ html, body {
     --cv-light-text: #000000;
     --cv-border: #3b82f6;
     padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+}
+
+.cv-header {
+    grid-column: 1 / -1;
+}
+
+.cv-content {
+    display: grid;
+    grid-template-columns: 30% 70%;
+    gap: 20px;
+    padding: 20px;
+}
+
+.cv-sidebar {
+    background-color: #f3f4f6;
+    padding: 20px;
+    border-right: 2px solid var(--cv-border);
+}
+
+.cv-main {
+    padding: 20px;
 }
 
 .cv-preview.style-compact {
@@ -1042,8 +1066,8 @@ html, body {
     color: #000000 !important;
     text-transform: uppercase;
     letter-spacing: 1px;
-    margin-bottom: 12px;
-    padding-bottom: 8px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
     border-bottom: 1px solid var(--cv-border);
 }
 
@@ -1077,6 +1101,7 @@ html, body {
     color: #000000 !important;
     font-weight: 600;
     opacity: 1;
+    font-style: italic;
 }
 
 .cv-item-date {
@@ -1392,23 +1417,118 @@ html, body {
 
 
 /* ====================================
-   UNIFICACIÓN FINAL - TODO EN NEGRO
+   UNIFICACIÓN FINAL - TODO EN NEGRO PARA PDF Y PANTALLA
    ==================================== */
 
-/* TODOS los elementos de texto usan NEGRO #000000 */
-.cv-preview * {
+/* TODOS los elementos de texto usan NEGRO #000000 SIN EXCEPCIONES */
+.cv-preview {
     color: #000000 !important;
 }
 
-/* EXCEPTO: skill tags que usan blanco sobre fondo */
-.cv-skill-tag {
-    color: white !important;
+.cv-preview * {
+    color: #000000 !important;
+    opacity: 1 !important;
 }
 
-/* EXCEPTO: headers especiales con fondo oscuro */
-.cv-preview.style-executive .cv-header,
-.cv-preview.style-executive .cv-name,
-.cv-preview.style-creative .cv-header,
-.cv-preview.style-creative .cv-name {
+.cv-name {
+    color: #000000 !important;
+}
+
+.cv-contact {
+    color: #000000 !important;
+}
+
+.cv-contact-item {
+    color: #000000 !important;
+}
+
+.cv-section-title {
+    color: #000000 !important;
+}
+
+.cv-profile {
+    color: #000000 !important;
+}
+
+.cv-item-title {
+    color: #000000 !important;
+}
+
+.cv-item-subtitle {
+    color: #000000 !important;
+}
+
+.cv-item-date {
+    color: #000000 !important;
+}
+
+.cv-item-description {
+    color: #000000 !important;
+}
+
+.cv-skills {
+    color: #000000 !important;
+}
+
+.cv-languages {
+    color: #000000 !important;
+}
+
+.cv-language-item {
+    color: #000000 !important;
+}
+
+.cv-language-item strong {
+    color: #000000 !important;
+}
+
+/* EXCEPTO: skill tags que usan blanco sobre fondo de color */
+.cv-skill-tag {
     color: white !important;
+    background-color: var(--cv-primary) !important;
+}
+
+/* ====================================
+   PRINT STYLES PARA PDF
+   ==================================== */
+
+@media print {
+    body {
+        background-color: white;
+    }
+
+    .container,
+    .main-wrapper {
+        height: auto;
+    }
+
+    .form-panel {
+        display: none;
+    }
+
+    .preview-panel {
+        background-color: white;
+        padding: 0;
+        border: none;
+    }
+
+    .cv-preview {
+        box-shadow: none;
+        border-radius: 0;
+        max-width: 100%;
+        background-color: white !important;
+    }
+
+    .cv-preview * {
+        color: #000000 !important;
+    }
+
+    .cv-skill-tag {
+        color: white !important;
+    }
+
+    @page {
+        size: A4;
+        margin: 0;
+    }
 }
