@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test PDF - Adonis Damanian</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .button-group {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            padding: 10px 20px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .btn:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="button-group">
+            <button class="btn" onclick="downloadPDF()">Descargar PDF</button>
+            <button class="btn" onclick="location.reload()">Recargar</button>
+        </div>
+
+        <div id="cvContent" class="cv-preview style-classic">
+            <div class="cv-header">
+                <div class="cv-name">Adonis Damanian Lema Sagñay</div>
+                <div class="cv-contact">
+                    <div class="cv-contact-item">☎ +593 987 654 321</div>
+                    <div class="cv-contact-item">✉ adonis@email.com</div>
+                    <div class="cv-contact-item">⌂ Cuenca, Ecuador</div>
+                    <div class="cv-contact-item">✦ <a href="https://linkedin.com/in/adonis" target="_blank" style="color: inherit; text-decoration: none;">LinkedIn</a></div>
+                </div>
+            </div>
+
+            <div class="cv-section">
+                <div class="cv-section-title">Perfil Profesional</div>
+                <div class="cv-profile">
+                    Profesional en formación con experiencia en tecnología, desarrollo web, gestión de contenidos y procesos administrativos. Destaco por mi capacidad de aprendizaje, adaptación y resolución de problemas, así como por mi compromiso, responsabilidad y orientación a resultados. Disfruto enfrentar nuevos retos, trabajar en equipo y adquirir conocimientos que me permitan aportar soluciones eficientes y generar valor dentro de una organización. Actualmente curso Ingeniería en Robótica e Inteligencia Artificial, fortaleciendo continuamente mis competencias técnicas y profesionales.
+                </div>
+            </div>
+
+            <div class="cv-section">
+                <div class="cv-section-title">Experiencia Laboral</div>
+
+                <div class="cv-item">
+                    <div class="cv-item-header">
+                        <div>
+                            <div class="cv-item-title">Auxiliar de bodega</div>
+                            <div class="cv-item-subtitle">Italimotos</div>
+                        </div>
+                        <div class="cv-item-date">Diciembre de 2024 - Abril de 2025</div>
+                    </div>
+                    <div class="cv-item-description">• Repesaje de producto. Facturación de órdenes de pedidos</div>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-header">
+                        <div>
+                            <div class="cv-item-title">Free Lance</div>
+                            <div class="cv-item-subtitle">Duramas</div>
+                        </div>
+                        <div class="cv-item-date">Septiembre de 2024 - Diciembre de 2024</div>
+                    </div>
+                    <div class="cv-item-description">• Subida de contenidos en WordPress y otros sistemas de gestión de contenidos</div>
+                    <div class="cv-item-description">• Documentación y reporte de bugs encontrados. Creación y edición de contenido</div>
+                    <div class="cv-item-description">• Diario tanto de fotografía como de video. Aplicación de guías SEO para el contenido creado</div>
+                    <div class="cv-item-description">• Diseño, creación y mantenimiento de entradas en páginas y sitios web</div>
+                </div>
+            </div>
+
+            <div class="cv-section">
+                <div class="cv-section-title">Educación</div>
+
+                <div class="cv-item">
+                    <div class="cv-item-header">
+                        <div>
+                            <div class="cv-item-title">Ingeniería en Robótica e Inteligencia Artificial</div>
+                            <div class="cv-item-subtitle">Universidad Católica De Cuenca</div>
+                        </div>
+                        <div class="cv-item-date">Al presente</div>
+                    </div>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-header">
+                        <div>
+                            <div class="cv-item-title">Programa General de Formación a Extranjeros, Desarrollo</div>
+                            <div class="cv-item-subtitle">Universidad Federal De Kazán</div>
+                        </div>
+                        <div class="cv-item-date">2024</div>
+                    </div>
+                </div>
+
+                <div class="cv-item">
+                    <div class="cv-item-header">
+                        <div>
+                            <div class="cv-item-title">Técnico en Informática</div>
+                            <div class="cv-item-subtitle">Unidad Educativa Sudamericano</div>
+                        </div>
+                        <div class="cv-item-date">2023</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cv-section">
+                <div class="cv-section-title">Habilidades Técnicas</div>
+                <div class="cv-skills">
+                    <span class="cv-skill-tag">JavaScript</span>
+                    <span class="cv-skill-tag">React</span>
+                    <span class="cv-skill-tag">Node.js</span>
+                    <span class="cv-skill-tag">Python</span>
+                    <span class="cv-skill-tag">SQL</span>
+                    <span class="cv-skill-tag">WordPress</span>
+                    <span class="cv-skill-tag">HTML5</span>
+                    <span class="cv-skill-tag">CSS3</span>
+                    <span class="cv-skill-tag">Git</span>
+                    <span class="cv-skill-tag">Adobe Photoshop</span>
+                    <span class="cv-skill-tag">SEO</span>
+                    <span class="cv-skill-tag">Robótica</span>
+                </div>
+            </div>
+
+            <div class="cv-section">
+                <div class="cv-section-title">Idiomas</div>
+                <div class="cv-languages">
+                    <div class="cv-language-item"><strong>Español</strong> - Nativo</div>
+                    <div class="cv-language-item"><strong>Inglés</strong> - Intermedio</div>
+                    <div class="cv-language-item"><strong>Ruso</strong> - Intermedio</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function downloadPDF() {
+            const element = document.getElementById('cvContent');
+            const fileName = 'CV_Test_Adonis.pdf';
+
+            const options = {
+                margin: 10,
+                filename: fileName,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, logging: false, backgroundColor: '#ffffff' },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(options).from(element).save();
+        }
+    </script>
+</body>
+</html>
